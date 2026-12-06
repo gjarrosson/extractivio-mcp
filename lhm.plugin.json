@@ -1,0 +1,136 @@
+{
+  "identifier": "extractivio",
+  "name": "Extractivio",
+  "version": "1.0.0",
+  "author": "Extractivio",
+  "authorUrl": "https://www.extractivio.com",
+  "category": "finance",
+  "cloudEndpoint": "https://www.extractivio.com/api/mcp",
+  "description": "Convert PDF bank and credit card statements into structured transactions with a per-row running-balance check.",
+  "homepage": "https://www.extractivio.com",
+  "tags": [
+    "finance",
+    "pdf",
+    "bank-statements",
+    "accounting"
+  ],
+  "tools": [
+    {
+      "name": "convert_statement",
+      "description": "Extracts the transactions from a text-based PDF bank or credit card statement. Returns date (ISO), description, signed amount (negative = money out) and running balance for each transaction, plus a balance check (rows where previous balance + amount equals the printed balance). Provide the PDF as file_url (a public https link) or file_base64. Scanned PDFs without a text layer are not supported. Each call uses monthly quota, counted in pages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file_url": {
+            "type": "string",
+            "description": "Public https URL of the PDF. Use this for files that are already online."
+          },
+          "file_base64": {
+            "type": "string",
+            "description": "The PDF bytes, base64-encoded. Use for small files when there is no URL."
+          },
+          "filename": {
+            "type": "string",
+            "description": "Original file name, used for stored results."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "json",
+              "csv",
+              "xero",
+              "qbo",
+              "ofx",
+              "qfx",
+              "qif",
+              "iif"
+            ],
+            "default": "json",
+            "description": "json for structured transactions; csv, xero (Xero import CSV), qbo (QuickBooks Web Connect), ofx, qfx (Quicken), qif or iif (QuickBooks Desktop) to get the file content as text. Free includes JSON and CSV, 30 API pages a month. xero, qbo, ofx, qfx, qif and iif need Pro or Business."
+          },
+          "date_order": {
+            "type": "string",
+            "enum": [
+              "dmy",
+              "mdy"
+            ],
+            "description": "How to read ambiguous dates such as 03/04. Omit to auto-detect."
+          },
+          "account": {
+            "type": "string",
+            "description": "IIF only. QuickBooks account name for the bank or credit card. Defaults to Checking, or Credit Card when account_type is ccard."
+          },
+          "offset": {
+            "type": "string",
+            "description": "IIF only. Offset account. Defaults to Ask My Accountant, which must already exist in the company file."
+          },
+          "account_type": {
+            "type": "string",
+            "enum": [
+              "bank",
+              "ccard"
+            ],
+            "description": "IIF only. bank or ccard. Omit to use ccard when the statement is parsed as a credit card."
+          },
+          "bank": {
+            "type": "string",
+            "description": "Optional bank slug (for example chase) to apply that bank's parsing rules."
+          },
+          "store": {
+            "type": "boolean",
+            "default": false,
+            "description": "Keep the result so list_conversions returns it later. Off by default: nothing is stored."
+          }
+        }
+      }
+    },
+    {
+      "name": "validate_ofx",
+      "description": "Checks the text of an OFX, QFX or QBO file for problems that make QuickBooks, Quicken or other accounting software reject it: missing bank ID, invalid dates or amounts, duplicate transaction IDs, missing balance. Does not use quota.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "Full text content of the file."
+          },
+          "filename": {
+            "type": "string",
+            "description": "File name including extension (.qbo, .qfx or .ofx); the extension decides which rules apply."
+          }
+        },
+        "required": [
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "list_conversions",
+      "description": "Lists results kept in the account, newest first: conversions made with store=true. Email import is coming soon.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          },
+          "include_transactions": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include every transaction, not just the summary."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_usage",
+      "description": "Pages used and included this calendar month for the account behind the API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

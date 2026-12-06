@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "extractivio": {
+      "url": "https://www.extractivio.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ex_your_key"
+      }
+    }
+  }
+}

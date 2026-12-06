@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "extractivio": {
+      "type": "streamableHttp",
+      "url": "https://www.extractivio.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ex_your_key"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

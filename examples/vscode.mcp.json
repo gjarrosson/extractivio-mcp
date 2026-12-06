@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "extractivio-api-key",
+      "description": "Extractivio API key (starts with ex_)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "extractivio": {
+      "type": "http",
+      "url": "https://www.extractivio.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:extractivio-api-key}"
+      }
+    }
+  }
+}
