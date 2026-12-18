@@ -1,4 +1,6 @@
 # Extractivio MCP
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gjarrosson-extractivio-mcp-9eb4816d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gjarrosson-extractivio-mcp-9eb4816d)
+
 
 Extractivio is a hosted [Model Context Protocol](https://modelcontextprotocol.io) server that converts text-based PDF bank and credit card statements into structured transactions. Each transaction includes an ISO date, a description, a signed amount (negative means money out), and a running balance, plus a per-row check that previous balance plus amount equals the printed balance. Clients can also validate OFX, QFX or QBO text, list conversions stored in the account, and read the account's monthly page usage. Scanned PDFs without a text layer are not supported.
 
